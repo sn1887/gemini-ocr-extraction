@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gemini textbook extraction manifest",
+  "type": "object",
+  "required": [
+    "source_id",
+    "title",
+    "grade_band",
+    "language",
+    "model",
+    "input_pdf",
+    "total_pages_in_pdf",
+    "pages_extracted",
+    "pages_failed",
+    "failed_page_numbers",
+    "quality_summary",
+    "generated_at_utc"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "grade_band": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "input_pdf": {
+      "type": "string"
+    },
+    "total_pages_in_pdf": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages_extracted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pages_failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_page_numbers": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "quality_summary": {
+      "type": "object",
+      "required": [
+        "low_confidence_pages",
+        "pages_with_figures",
+        "pages_with_equations",
+        "pages_with_tables"
+      ],
+      "properties": {
+        "low_confidence_pages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pages_with_figures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pages_with_equations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pages_with_tables": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

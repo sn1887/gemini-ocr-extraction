@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gemini physical science textbook page extraction v2",
+  "type": "object",
+  "required": [
+    "page_number",
+    "pdf_page_number",
+    "printed_page_label",
+    "printed_page_number",
+    "headers",
+    "raw_text",
+    "equations",
+    "tables",
+    "scientific_notation_blocks",
+    "diagram_text",
+    "problem_signals",
+    "quality_flags",
+    "extraction_confidence"
+  ],
+  "properties": {
+    "page_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pdf_page_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "printed_page_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "printed_page_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "chapter_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "topic_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "headers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "equations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "verbatim_latex",
+          "normalized_latex",
+          "confidence"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "expression",
+              "equation",
+              "inequality",
+              "system",
+              "function"
+            ]
+          },
+          "verbatim_latex": {
+            "type": "string"
+          },
+          "normalized_latex": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "markdown",
+          "notes",
+          "confidence"
+        ],
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "scientific_notation_blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "verbatim_text",
+          "normalized_latex",
+          "confidence"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "formula",
+              "reaction",
+              "unit_expression",
+              "isotope"
+            ]
+          },
+          "verbatim_text": {
+            "type": "string"
+          },
+          "normalized_latex": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "diagram_text": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "text",
+          "confidence"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "axis_label",
+              "legend",
+              "annotation",
+              "node_label",
+              "caption_text",
+              "other"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "problem_signals": {
+      "type": "object",
+      "required": [
+        "contains_experiment",
+        "contains_definition",
+        "contains_example",
+        "contains_questions"
+      ],
+      "properties": {
+        "contains_experiment": {
+          "type": "boolean"
+        },
+        "contains_definition": {
+          "type": "boolean"
+        },
+        "contains_example": {
+          "type": "boolean"
+        },
+        "contains_questions": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "extraction_confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "integrity_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}
