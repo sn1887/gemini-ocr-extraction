@@ -1,0 +1,20 @@
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local tooling and editor state
+.codex/
+.idea/
+.vscode/
+
+# Generated extraction outputs and run artifacts
+batch_runs/
+extracted_kankor/
+full_extraction_output/
+test_outputs/
+isolated/__pycache__/
+
+# Misc local junk
+=4.23.0
